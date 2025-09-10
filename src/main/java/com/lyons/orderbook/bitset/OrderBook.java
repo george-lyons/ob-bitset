@@ -135,15 +135,6 @@ public class OrderBook {
         }
     }
 
-    public void appendTo(StringBuilder sb) {
-        //best bid is highest
-        final int px_bid_best = priceIdxMapper.getPx(bidSet.previousSetBit(Integer.MAX_VALUE)); //highest is best
-        final int px_bid_worst = priceIdxMapper.getPx(offerSet.nextSetBit(0)); //lowest is best
-
-        System.out.println(px_bid_best);
-        System.out.println(px_bid_worst);
-    }
-
     public record PriceIdxMapper(int base, int levels, int tick) {
         public int getIdx(int price) {
             //base = 1000, levels = 2000
@@ -214,10 +205,6 @@ public class OrderBook {
             this.quantity = quantity;
             this.side = side;
             this.price = price;
-        }
-
-        public boolean isLive() {
-            return quantity > 0;
         }
 
         public void setCancelled() {
