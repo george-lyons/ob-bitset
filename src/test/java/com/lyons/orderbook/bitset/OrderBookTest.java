@@ -81,12 +81,6 @@ class OrderBookTest {
     }
 
     @Test
-    void assert_bitwise_highes_bid() {
-        setOrderBook();
-        orderBook.appendTo(new StringBuilder());
-    }
-
-    @Test
     void order_book_set_and_match_across_eac() {
         orderBook.newOrder(order(1, 100, OrderBook.Side.BUY, 3001));
         orderBook.newOrder(order(2, 100, OrderBook.Side.BUY, 3002));

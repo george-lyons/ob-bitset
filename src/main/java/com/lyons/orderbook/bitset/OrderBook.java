@@ -149,10 +149,8 @@ public class OrderBook {
         }
 
         public int getPx(int index) {
-            //0 --> base
             assert index >= 0 && index < levels;
-            int price = base + index;
-            return price;
+            return base + index * tick;   // ← add * tick
         }
     }
 
